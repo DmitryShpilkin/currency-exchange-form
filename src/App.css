@@ -1,38 +1,76 @@
-.App {
-  text-align: center;
+/* --- Глобальные стили для всего приложения --- */
+
+/* Задаём базовый шрифт для всего приложения.
+   Arial — основной, sans-serif — запасной вариант, если Arial недоступен. */
+.app {
+    font-family: Arial, sans-serif;
+
+    /* Ограничиваем максимальную ширину контента для удобного чтения */
+    max-width: 600px;
+
+    /* Выравниваем блок по центру страницы */
+    margin: 0 auto;
+
+    /* Добавляем внутренние отступы, чтобы контент не прилипал к краям */
+    padding: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* --- Стили для формы обмена валюты --- */
+
+/* Контейнер формы. Используем Flexbox для вертикального расположения элементов. */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+
+    /* Создаём отступы между полями формы (InputField, CurrencySelector, button) */
+    gap: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* --- Стили для групп полей (InputField и CurrencySelector) --- */
+
+/* Применяем одинаковые стили к обоим компонентам.
+   display: flex и flex-direction: column позволяют размещать label над input/select. */
+.input-field,
+.currency-selector {
+    display: flex;
+    flex-direction: column;
+
+    /* Отступ между label и полем ввода внутри компонента */
+    gap: 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* --- Стили для текстовых элементов --- */
+
+label {
+    /* Делаем текст подписи жирным для акцента */
+    font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+/* --- Стили для интерактивных элементов (input, select) --- */
+
+input,
+select {
+    padding: 10px; /* Внутренние отступы для удобства ввода */
+    font-size: 16px; /* Размер шрифта внутри поля */
+    border: 1px solid #ddd; /* Светлая рамка по умолчанию */
+    border-radius: 5px; /* Скругляем углы полей */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- Стили для кнопки отправки --- */
+
+button {
+    padding: 10px 20px; /* Отступы по вертикали и горизонтали */
+    background-color: #4caf50; /* Зелёный цвет фона */
+    color: white; /* Белый цвет текста */
+    border: none; /* Убираем стандартную рамку кнопки */
+    border-radius: 5px; /* Скругляем углы кнопки */
+    cursor: pointer; /* Меняем курсор на "руку" при наведении */
+    font-size: 16px; /* Размер шрифта на кнопке */
+}
+
+/* --- Эффект при наведении на кнопку (псевдокласс :hover) --- */
+
+button:hover {
+    /* Затемняем фон кнопки при наведении, чтобы показать интерактивность */
+    background-color: #45a049;
 }
